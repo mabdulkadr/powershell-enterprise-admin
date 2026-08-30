@@ -2,14 +2,17 @@
 
 # 📦 [Suite Name]
 
-**Enterprise PowerShell Toolkit**
+**[Brief Description]**
 
-[One sentence on what the suite covers and for whom.]
+[One sentence explaining what the script does and for whom.]
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![PowerShell](https://img.shields.io/badge/powershell-5.1%2B-blue.svg)
-![Platform](https://img.shields.io/badge/Windows-10%2F11-blue.svg)
-![Version](https://img.shields.io/badge/version-[Version]-green.svg)
+[![Tools](https://img.shields.io/badge/Tools-[N]%20Tools-10B981?style=for-the-badge)](#-scripts-included)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#-requirements)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
+[![Version](https://img.shields.io/badge/Version-1.0.0-334155?style=for-the-badge)](#-overview)
+
+[Overview](#-overview) • [Features](#-core-features) • [Scripts](#-scripts-included) • [Requirements](#-requirements) • [License](#-license)
 
 </div>
 

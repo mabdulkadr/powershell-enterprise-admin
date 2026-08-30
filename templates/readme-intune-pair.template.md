@@ -2,15 +2,17 @@
 
 # 🛡️ [Solution Name]
 
-**Intune Proactive Remediation Pair**
+**[Brief Description]**
 
-[One sentence on what the package detects and remediates.]
+[One sentence explaining what the script does and for whom.]
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![PowerShell](https://img.shields.io/badge/powershell-5.1%2B-blue.svg)
-![Platform](https://img.shields.io/badge/Windows-10%2F11-blue.svg)
-![Automation](https://img.shields.io/badge/Intune-Proactive%20Remediation-brightgreen.svg)
-![Version](https://img.shields.io/badge/version-[Version]-green.svg)
+[![Intune](https://img.shields.io/badge/Intune-Proactive%20Remediation-10B981?style=for-the-badge)](#-intune-deployment)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0F172A?style=for-the-badge)](#-requirements)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
+[![Version](https://img.shields.io/badge/Version-1.0.0-334155?style=for-the-badge)](#-overview)
+
+[Overview](#-overview) • [Deployment](#-intune-deployment) • [Workflow](#-typical-workflow) • [Requirements](#-requirements) • [License](#-license)
 
 </div>
 
@@ -104,7 +106,7 @@ remediate-[solution-name].ps1
 
 # 🧭 Intune Deployment
 
-This section exists ONLY in the Intune pair's README — never in GUI or standalone CLI READMEs.
+<!-- This section is Intune-pair-only. Remove when adapting to GUI/CLI variants. -->
 
 ### Detection Script
 ```powershell
