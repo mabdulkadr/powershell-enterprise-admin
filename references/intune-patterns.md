@@ -2030,9 +2030,12 @@ exit 0
 
 Rules:
 
-- **Never emit anything else to stdout** — banners and progress lines corrupt the JSON payload. Log to `<SystemDrive>\IntuneLogs\` with `Initialize-Log`/`Write-Log` instead of console output.
+- **stdout carries ONLY the single JSON line (Error 65009).** Any `Write-Host`, `Write-Banner` to host, `Write-Output` of a log string, or `Finish-Script` message after the JSON corrupts discovery and surfaces as `65009 Invalid json for the discovered setting`. `Write-Host` (Information stream) IS captured by the IME — file-only logging is mandatory, not optional.
+- **File-only logging override.** Copy the canonical `Write-Log`/`Write-Banner`/`Initialize-Log` but DELETE the `Write-Host` lines for this script type; keep only the `Add-Content` file branch. The `catch` in `Initialize-Log` must `return $false` silently (no host write).
+- **Catch must still emit valid JSON + exit 0.** Never `Write-Output` a plain-text error and never `exit 2` from a discovery script — both produce 65009/error state. Emit a best-effort fallback object (`false` / `'0.0.0.0'` / `Compliant=false`) and `exit 0` so the device evaluates non-compliant instead of discovery-error.
+- **Exactly one `Write-Output` on the success path**, then file-log and `exit 0`. Verify with `& script.ps1 *>&1` (not `2>&1`): expect `LINES=1`, `ConvertFrom-Json` success, exit 0.
 - **`Compliant` is the only field Intune acts on.** Missing or non-boolean values mark the device as non-compliant-with-error, so guard every property access in try/catch.
-- Exit code stays `0` even when non-compliant — unlike remediation detection, compliance here is carried by the JSON, not the exit code. Use exit 2 only for genuine script crashes.
+- Exit code stays `0` even when non-compliant AND on script error — unlike remediation detection, compliance here is carried by the JSON, not the exit code. There is no `exit 2` for discovery scripts.
 - Keep discovery read-only and fast (< 30s), same idempotency rules as detection scripts.
 - The `-settings.json` defines the rule operators (`operator`: greaterEquals/equals, `value`, `dataType`) that Intune applies against your JSON properties — generate both files together so keys never drift.
 
