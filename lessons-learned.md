@@ -230,3 +230,33 @@ Older entries are preserved in `references/lessons-archive.md` and have been pro
 - **Cause:** Gates were extended by adding prose to SKILL.md without adding matching checks, and the hardlink trick was recorded only in the lessons archive, not in the canonical docs.
 - **Fix:** Implemented the routing gates with an INFO route line; smoke test now requires exit 0 with a 60s timeout and no dot-source; alias check scans code only; explicit variant-to-template map replaced the hardlinks; all four violations verified to FAIL with fixtures.
 - **Rule:** Every rule phrased as "FAILS compliance" must have a named check in the gate; verify new checks with negative fixtures, not just a green self-test.
+
+## 2026-11-22 | Public library audit | Help openers, credentials, filenames, and repo hygiene
+- **Mistake:** A library-wide review treated `.TITLE` before `.SYNOPSIS` as a defect and reordered help blocks in ~80 scripts. Re-checking with `Get-Help` showed only the scripts whose headers contained no custom metadata fields were fixed; the rest still showed syntax only. Separately, four GUI scripts opened help with `<#!` instead of `<#`.
+- **Cause:** The skill already documents that the canonical rich header intentionally disables `Get-Help` when unrecognized dotted keywords are present. The audit did not read that trade-off section before acting.
+- **Fix:** Changed `<#!` to `<#` in the four GUI scripts and verified non-empty Synopsis. Left the canonical field order and compliance gate unchanged. Added Hardcoded Rules 30 and 31 to record the distinction between a real defect (`<#!`) and an accepted trade-off (custom metadata vs inline help).
+- **Rule:** A trailing `!` after `<#` is a real bug; custom metadata fields disabling `Get-Help` is an accepted trade-off. Reordering `.TITLE` does not fix it. Converting dotted metadata fields to plain text inside `.NOTES` does fix `Get-Help` but fails `Test-ToolCompliance` with seven missing-header FAILs; a later audit attempt was reverted. Gate compliance wins. Verify with both `Get-Help -Name <path>` and `Test-ToolCompliance.ps1`.
+
+## 2026-11-22 | Public library audit | Credential-shaped defaults tracked in source
+- **Mistake:** Five `M365-Auth-Modules` modules shipped `$script:DefaultClientId` and `$script:DefaultClientSecret` with realistic-looking literal values while the README claimed no credentials are embedded in scripts.
+- **Cause:** Placeholder values were written as plausible secrets and never reconciled with the documentation claim.
+- **Fix:** Replaced the literals with `$null` and comments pointing to parameters and environment variables. Kept interactive fallback behavior intact.
+- **Rule:** Ship `$null` defaults for secrets and app IDs. Resolve from parameters or `$env:*_CLIENT_SECRET` and fail clearly. Never write realistic-looking secret placeholders into source.
+
+## 2026-11-22 | Public library audit | Private keys, logs, and identity samples committed
+- **Mistake:** A public repo tracked a private-key PFX, three runtime compilation logs containing a personal home path, guest CSV exports with real UPNs, and generated event JSON with a personal email and hostname.
+- **Cause:** No `.gitignore` and no review gate for generated artifacts or sample data.
+- **Fix:** Removed the PFX, logs, and real sample exports; replaced the CSVs with fictional data; redacted the archived event JSON and hostname; added `.gitignore` to repos that lacked it.
+- **Rule:** Never commit `*.pfx`, `*.snk`, logs, generated archives, or sample exports containing real identities. Rotate any key that was ever published. Cleaning current files does not remove values from git history.
+
+## 2026-11-22 | Public library audit | Duplicate names and build artifacts
+- **Mistake:** 31 script names appeared in multiple public repos with different implementations. The skill hub also shipped vendored ZIP dumps with double-nested `*-main/*-main` folders, compiled executables, and a stale byte-identical self-copy.
+- **Cause:** Tools were copied between repos and never reconciled; vendored downloads were committed instead of linked upstream.
+- **Fix:** Wrote `PUBLIC-REPOS-IMPROVEMENT-PLAN.md` with a canonical-per-family plan, rename matrix, and removal list. Started Phase 0 and Phase 1 fixes.
+- **Rule:** Search sibling repos before adding a script name. Link upstream projects instead of vendoring ZIP dumps. Remove nested copies and generated build output from published repos.
+
+## 2026-11-22 | Public library audit | Repo and filename hygiene
+- **Mistake:** Public repos contained filenames with spaces, `(1)` download suffixes, embedded version tokens, case-only mismatches (`Csv`/`CSV`, `Bitlocker`/`BitLocker`), and README links to missing LICENSE files.
+- **Cause:** Names were never checked against a convention; LICENSE files were assumed rather than verified.
+- **Fix:** Added the missing MIT LICENSE files and `.gitignore` files. Documented the rename matrix and two-step case-rename rule in the improvement plan and Hardcoded Rules 34 and 36.
+- **Rule:** Filename = Verb-Noun, no spaces, no version tokens. Keep conventional names such as `autounattend.xml`. Every README link to LICENSE must resolve.

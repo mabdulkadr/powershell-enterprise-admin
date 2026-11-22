@@ -469,7 +469,7 @@ Full templates and section examples → `references/readme-template.md` (canonic
 
 ## Hardcoded Rules From The Lessons Learned Register (READ BEFORE WRITING)
 
-These 28 non-negotiable rules are extracted from `lessons-learned.md` because they represent recurring real-world failure modes.
+These 37 non-negotiable rules are extracted from `lessons-learned.md` because they represent recurring real-world failure modes.
 
 ### A. File I/O & Character Encoding
 1. **Encoding is per file type** — `.ps1`/`.psm1`: UTF-8 **with BOM** via `[System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($true))` (PS 5.1 needs it whenever a non-ASCII byte is present). `.md`/`.html`/`.json`/`.sh`: UTF-8 **without BOM** via `...[System.Text.UTF8Encoding]::new($false)`. Never pipe emoji here-strings through `Set-Content`.
@@ -513,6 +513,16 @@ These 28 non-negotiable rules are extracted from `lessons-learned.md` because th
 27. **Nested `$_` capture:** Before any nested `ForEach-Object` or `Where-Object` inside an outer `ForEach-Object`, capture `$rowRef = $_` and use `$rowRef.Property` inside the inner block.
 28. **Three-gate HTML verification:** After any HTML fix: (1) `[Parser]::ParseFile` = 0 errors, (2) script runs and produces HTML file, (3) count rows/cells/badges before vs after. Parser alone is not proof of data fidelity.
 29. **Smart-routing gate (v2):** Before writing, declare `OUT-GUI / OUT-REPORT / OUT-ACTION` x `PLAT-WIN / PLAT-INTUNE / PLAT-M365 / PLAT-MAC`. OUT-ACTION with an HTML helper or `Reports\` reference FAILS compliance. OUT-REPORT without dual CSV+HTML FAILS compliance. PLAT-M365 with `HKLM`/CIM/`IntuneLogs` FAILS compliance. PLAT-INTUNE without pair fields and 0/1/2 exits FAILS compliance.
+
+### H. Library Audit and Repository Hygiene
+30. **Open comment-based help with `<#`, never `<#!`.** A trailing `!` makes PowerShell ignore the whole help block. Verified with `Get-Help` on four GUI scripts.
+31. **The canonical rich header intentionally disables inline `Get-Help` when custom metadata fields are present.** Putting `.SYNOPSIS` before `.TITLE` does NOT restore it; one unrecognized dotted keyword anywhere in the block is enough. Converting those dotted fields into plain text inside `.NOTES` does make `Get-Help` work, but it FAILS `Test-ToolCompliance` (missing `.TITLE`, `.TAGS`, `.PLATFORM`, `.PERMISSIONS`, `.VERSION`, `.CHANGELOG`, `.LASTUPDATE`). Do not trade gate compliance for inline help. If inline help matters, add a separate `about_*.txt` or README. See the trade-off section in `references/pitfalls.md`.
+32. **No credential-shaped literals in shipped code.** Default client IDs and secrets to `$null`, resolve them from parameters or `$env:*_CLIENT_SECRET`, and fail with a clear message. Comments must never tell users to paste a real secret into source.
+33. **Never commit private keys, runtime logs, or generated data.** Gitignore `*.pfx`, `*.snk`, `logs/`, `events.json`, `last_scan.json`, and sample exports. Replace real-looking identities with fictional samples.
+34. **Filename hygiene:** no spaces, no `(1)` download suffixes, no version tokens in filenames. Versions belong in headers and badges. Use Verb-Noun names and keep conventional names such as `autounattend.xml` unchanged.
+35. **Same name, different behavior is a defect.** Before adding a script, search sibling repos for that filename. If it exists, extend the canonical implementation or create a clearly named compatibility wrapper; do not ship a divergent twin.
+36. **Rename atomically.** Update README links, script callers, task XML, and build config in the same commit. Keep a one-release alias for user-invoked scripts and exported functions. Recompile any `.exe` in lockstep. Case-only renames need a two-step `old → tmp → new` on Windows.
+37. **Every public repo that links to a LICENSE file must contain one.** Also add CHANGELOG and version tags, and re-generate catalogs when skills or scripts are removed.
 
 ---
 
