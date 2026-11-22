@@ -1136,7 +1136,7 @@ WEAK scripts had KPIs like `@{value=$ok; label='Targets OK'}` — generic counte
 
 ## Pitfall: HTML Uses Carbon Dark; WPF Uses Tailwind Slate — Never Mix
 
-Carbon Dark: `#0f62fe`, IBM Plex Sans/Mono, `#161616` background. Slate: `#3B82F6`, Segoe UI Variable, `#F1F5F9`. Helper name `Export-ProfessionalHtmlReport` has no "Carbon" in it; inline CSS hex codes carry no token names — easy to conflate.
+Carbon Dark: `#0f62fe`, IBM Plex Sans/Mono, `#161616` background. Slate: `#3B82F6`, Segoe UI Variable, `#F1F5F9`. The canonical helper is `Export-StandardHtmlReport`; its name has no "Carbon" in it, and inline CSS hex codes carry no token names - easy to conflate.
 
 ```powershell
 # ❌ Slate token in HTML

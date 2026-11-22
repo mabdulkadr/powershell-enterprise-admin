@@ -12,9 +12,9 @@ One standard. Every tool looks, runs, and logs the same way — production-grade
 [![Theme](https://img.shields.io/badge/Theme-Light%20%2F%20Dark-8B5CF6?style=for-the-badge)](#-design-system)
 [![Evals](https://img.shields.io/badge/Evals-40%20Scenarios-10B981?style=for-the-badge)](#-test-everything)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
-[![Version](https://img.shields.io/badge/Version-1.5.0-334155?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-1.6.0-334155?style=for-the-badge)](CHANGELOG.md)
 
-[How It Works](#-how-it-works) • [Quick Start](#-quick-start) • [12 Laws](#-the-12-laws) • [Design System](#-design-system) • [Examples & Use Cases](#-examples--use-cases--real-prompts-real-tools) • [FAQ](#-faq)
+[Overview](#-overview) • [How It Works](#-how-it-works) • [Quick Start](#-quick-start) • [12 Laws](#-the-12-laws) • [Design System](#-design-system) • [Examples & Use Cases](#-examples--use-cases--real-prompts-real-tools) • [FAQ](#-faq)
 
 </div>
 
@@ -24,18 +24,18 @@ One standard. Every tool looks, runs, and logs the same way — production-grade
 
 ### What is a "skill"?
 
-A skill is a folder of instructions that you give to an AI coding agent (OpenCode, Claude Code, Cursor, Copilot...). When the skill is loaded, the agent stops writing PowerShell its own way — and starts writing it **this way**: the enterprise way, every single time.
+A skill is a folder of instructions that you give to an AI coding agent (OpenCode, Claude Code, Cursor, Copilot...). When the skill is loaded, the agent stops writing PowerShell its own way and starts writing it **this way**: the enterprise way, every single time.
 
 ### What problem does it solve?
 
-AI agents write working code — but every script looks different. One uses aliases, one forgets error handling, one hardcodes colors so dark mode breaks, one freezes the window during long queries. Individually they work; together they look like five different teams wrote them.
+AI agents write working code, but every script looks different. One uses aliases, one forgets error handling, one hardcodes colors so dark mode breaks, one freezes the window during long queries. Individually they work; together they look like five different teams wrote them.
 
 This skill fixes that. It gives the agent:
 
-* **Laws** — 12 non-negotiable rules (and *why* each exists)
-* **Templates** — ready-made starting files to copy from
-* **Patterns** — 21 proven solutions for common problems (theme toggle, async loading, logging...)
-* **Tests** — automated scripts that *prove* the output is compliant
+* Laws: 12 non-negotiable rules and the reason for each
+* Templates: ready-made starting files to copy from
+* Patterns: 21 solutions for common problems (theme toggle, async loading, logging)
+* Tests: automated scripts that prove the output is compliant
 
 | Without this skill | With this skill |
 | :--- | :--- |
@@ -47,6 +47,37 @@ This skill fixes that. It gives the agent:
 | Logs scattered in random folders | One known log path per tool type |
 
 > **Simple rule:** if it fails the test script, it doesn't ship.
+
+---
+
+# ✨ Core Features
+
+* One enterprise standard for CLI, Intune, and WPF GUI PowerShell tools.
+* The 12 Non-Negotiable Laws, 21 canonical patterns, and fixed design tokens.
+* Copy-first templates plus automated compliance and delivery gates.
+
+---
+
+# 📂 Project Structure
+
+```text
+Powershell-Enterprise-Admin-Skill/
+│
+├── SKILL.md                 # Canonical skill definition and laws
+├── references\              # Design tokens, patterns, pitfalls, domain guides
+├── scripts\                 # Canonical helper implementations (copy verbatim)
+├── templates\               # Copy-first scaffolds for every deliverable
+├── evals\                   # Scenario-based skill evaluations
+├── lessons-learned.md       # Global lessons register
+└── README.md
+```
+
+---
+
+# ⚙️ Requirements
+
+* An AI coding agent that can load skills (OpenCode, Claude Code, Cursor, Copilot).
+* Windows with PowerShell 5.1+ for generated tools; no runtime needed to read this skill.
 
 ---
 
@@ -68,7 +99,7 @@ Your request → Classify type → Copy template → Fill placeholders
             → Apply 12 laws + patterns → Run quality gate → Ship ✅
 ```
 
-> **Why classify first?** Because a GUI tool and an Intune remediation have completely different rules — exit codes, headers, log locations. Picking the wrong recipe is how broken tools get shipped.
+> **Why classify first?** A GUI tool and an Intune remediation have completely different rules: exit codes, headers, and log locations. Picking the wrong recipe is how broken tools get shipped.
 
 ---
 
@@ -136,12 +167,12 @@ Test-Skill
 **Expected output** (last few lines):
 
 ```text
-[PASS] 99/99 self-checks passed
-[PASS] Test-ToolCompliance.ps1 — zero FAIL on all 8 templates
-[PASS] Test-ReadmeFidelity.ps1 — all README templates faithful
+[PASS] 126/126 self-checks passed
+[PASS] 12 canonical templates present, 6 PowerShell scaffolds parse clean
+[PASS] No byte-identical templates, no stale README counts
 ```
 
-If you see any `FAIL`, re-download the skill — a file was corrupted in transit. The self-test never modifies your files; it only reads.
+If you see any `FAIL`, re-download the skill; a file was corrupted in transit. The self-test never modifies your files; it only reads.
 
 ---
 
@@ -149,7 +180,7 @@ If you see any `FAIL`, re-download the skill — a file was corrupted in transit
 
 The skill is loaded into your agent's context on startup. **Restart the agent** (close and reopen the chat) so the new skill triggers.
 
-Then ask naturally. No special commands. No keywords to memorize. Just describe what you need the way you'd tell a colleague.
+Then ask naturally, with no special commands or keywords to memorize. Describe what you need the way you'd tell a colleague.
 
 **First example — try this exact prompt right now:**
 
@@ -262,13 +293,13 @@ Once you've confirmed the skill works on one tool, you can tune it:
 
 ## 💬 Examples & Use Cases — Real Prompts, Real Tools
 
-Below are 30+ tested prompts organized by the type of deliverable you need. Every prompt was written the way a real operator would type it — casual, with context, and asking for the same thing three different ways so you can see how the skill matches intent, not keywords. Copy any of them verbatim or paraphrase to your situation.
+Below are 30+ tested prompts organized by the type of deliverable you need. Every prompt was written the way a real operator would type it: casual, with context, and asking for the same thing three different ways so you can see how the skill matches intent, not keywords. Copy any of them verbatim or paraphrase to your situation.
 
 ---
 
 ### 🖥️ Type 1 — WPF GUI Tools (Type 1: DataGrid + dark/light + async)
 
-The model will build a full Tier 1 desktop app with sidebar, status bar, theme toggle, and a live log console — every interactive button wrapped in `Guard-Action` so double-clicks can't race.
+The model will build a full Tier 1 desktop app with sidebar, status bar, theme toggle, and a live log console. Every interactive button is wrapped in `Guard-Action` so double-clicks can't race.
 
 | # | Prompt | What you get |
 |:-:| :--- | :--- |
@@ -308,7 +339,7 @@ The model will classify your request into one of: (a) **detection/remediation pa
 
 ### 🏢 Type 3 — Enterprise CLI Scripts (AD, WinRM, event logs, printers, CIM)
 
-The model will write a single-file CLI with `Initialize-Log` + `Write-Banner` + `Write-Log` + `Write-Summary` + `Finish-Script` — header declares `.PERMISSIONS` honestly, structured per-target results, `-WhatIf` / `-Confirm` for destructive ops.
+The model will write a single-file CLI with `Initialize-Log` + `Write-Banner` + `Write-Log` + `Write-Summary` + `Finish-Script`, with a header that declares `.PERMISSIONS` honestly, structured per-target results, and `-WhatIf` / `-Confirm` for destructive ops.
 
 | # | Prompt | What you get |
 |:-:| :--- | :--- |
@@ -353,7 +384,7 @@ The model follows `references/macos-patterns.md`: `set -euo pipefail`, `logger` 
 
 ### 🧪 Auditing, reviewing, and refactoring existing PowerShell libraries
 
-The model can also review, audit, and refactor existing code — the canonical gates (`Test-ToolCompliance.ps1`, `Test-ReadmeFidelity.ps1`, `[Parser]::ParseFile`) are built for this.
+The model can also review, audit, and refactor existing code. The canonical gates (`Test-ToolCompliance.ps1`, `Test-ReadmeFidelity.ps1`, `[Parser]::ParseFile`) are built for this.
 
 | # | Prompt | What you get |
 |:-:| :--- | :--- |
@@ -447,7 +478,7 @@ powershell-enterprise-admin/
     ├── intune-notification.template.ps1 # Notification runbook (Graph Mail API)
     ├── EnterpriseHtmlReport.template.ps1# IBM Carbon Dark HTML report (Pattern U)
     ├── macos-script.template.sh         # macOS bash script
-    └── readme-*.template.md             # 4 README variants (basic/cli/gui/intune-pair)
+    └── readme-*.template.md             # 4 README variants (cli/gui/intune-pair/suite)
 ```
 
 > **Golden rule:** agents copy from `templates/` first, then fill placeholders — never write from scratch. Templates already pass the compliance gate, so staying close to them *is* compliance.
@@ -456,7 +487,7 @@ powershell-enterprise-admin/
 
 ## 📜 The 12 Laws
 
-Twelve simple rules. Break one → the tool is rejected. None are arbitrary — each law exists because of a real production bug it prevents.
+Twelve simple rules. Break one and the tool is rejected. None are arbitrary; each law exists because of a real production bug it prevents.
 
 | # | Law | Rule | Why It Exists |
 |:-:| :--- | :--- | :--- |
@@ -479,11 +510,11 @@ Full details with enforcement commands: [`SKILL.md`](SKILL.md)
 
 ## 🎨 Design System
 
-Every GUI tool shares one visual language: **Tailwind Slate**. It works like paint-by-numbers — instead of choosing colors, the agent picks a named token, and light/dark mode just works.
+Every GUI tool shares one visual language: **Tailwind Slate**. It works like paint-by-numbers: instead of choosing colors, the agent picks a named token, and light/dark mode just works.
 
 ### How theming works
 
-Each color exists once as a named token (a brush). Controls reference the token name, never the hex value. Switching themes swaps the token values behind the scenes — every control updates instantly, nothing gets rebuilt.
+Each color exists once as a named token (a brush). Controls reference the token name, never the hex value. Switching themes swaps the token values behind the scenes, so every control updates instantly and nothing gets rebuilt.
 
 ```text
 Button uses BackgroundBrush  →  Light mode: #F1F5F9  →  Dark mode: #1E293B
@@ -526,13 +557,13 @@ Full XAML for all of them: [`references/xaml-styles.md`](references/xaml-styles.
 | macOS (Sonoma / Sequoia) | ❌ | ✅ | ✅ Bash |
 | Azure Automation | ❌ | ✅ Runbooks | ✅ |
 
-Works with PowerShell 5.1 and 7+. No special fonts, no extra modules required — SVG paths render everywhere, even on locked-down server builds.
+Works with PowerShell 5.1 and 7+. No special fonts, no extra modules required; SVG paths render everywhere, even on locked-down server builds.
 
 ---
 
 ## 🧪 Test Everything
 
-Three commands. That's the whole quality system — and each one answers a different question:
+Three commands make up the whole quality system, and each answers a different question:
 
 ```powershell
 # 1. "Is the skill installed correctly?"
@@ -547,9 +578,9 @@ Three commands. That's the whole quality system — and each one answers a diffe
 
 What each one actually checks:
 
-* **`Test-Skill.ps1`** — validates the skill's own files: syntax parses, headers are ordered correctly, tokens and styles exist, file sizes stay within budget.
-* **`Test-ToolCompliance.ps1`** — greps your tool for drift: forbidden icon fonts, invented style names, missing button guards, missing README badges or disclaimer.
-* **`Test-Delivery.ps1`** — combines everything plus a **real PS 5.1 smoke test**. This matters because code that parses fine on PowerShell 7 can still crash on 5.1 (the version most enterprises actually run).
+* `Test-Skill.ps1`: validates the skill's own files: syntax parses, headers are ordered correctly, tokens and styles exist, file sizes stay within budget.
+* `Test-ToolCompliance.ps1`: greps your tool for drift: forbidden icon fonts, invented style names, missing button guards, missing README badges or disclaimer.
+* `Test-Delivery.ps1`: combines everything plus a real PS 5.1 smoke test. This matters because code that parses fine on PowerShell 7 can still crash on 5.1, the version most enterprises actually run.
 
 Exit codes are CI-ready: `0` = pass, `1` = fail. Wire them into any pipeline.
 
@@ -558,33 +589,33 @@ Exit codes are CI-ready: `0` = pass, `1` = fail. Wire them into any pipeline.
 ## ❓ FAQ
 
 **Q: Do I need this for small scripts too?**
-A: Yes — that's the point. Small tools get the Tier 1 treatment: everything in one `.ps1` file, still fully compliant. Only complex apps (5+ features) use the modular structure.
+A: Yes, that's the point. Small tools get the Tier 1 treatment: everything in one `.ps1` file, still fully compliant. Only complex apps (5+ features) use the modular structure.
 
 **Q: Can my agent use Segoe MDL2 icons?**
 A: No. They look fine on Windows 10/11 but render as empty boxes on Server Core and locked-down builds. SVG paths from `references/icons.md` render everywhere and can recolor with the theme.
 
 **Q: Does it really never freeze the UI?**
-A: Correct. Any operation longer than a moment runs in a background job (`Start-Job`) or async runspace, with the UI polling results on a timer. It's Law 8 — no exceptions.
+A: Correct. Any operation longer than a moment runs in a background job (`Start-Job`) or async runspace, with the UI polling results on a timer. It's Law 8, with no exceptions.
 
 **Q: What if the request is ambiguous?**
-A: The skill instructs the agent to ask you before building — e.g., "Graph API + dashboard" could mean a GUI tool (Type 1) or a cloud script (Type 2). Guessing wrong wastes a whole build.
+A: The skill instructs the agent to ask you before building. For example, "Graph API + dashboard" could mean a GUI tool (Type 1) or a cloud script (Type 2). Guessing wrong wastes a whole build.
 
 **Q: Why does `Get-Help` show nothing on generated scripts?**
-A: The rich header uses custom dotted fields (`.TAGS`, `.REMEDIATIONTYPE`) — machine-readable by design, which standard comment-based help can't mix with. The trade-off is documented in `references/pitfalls.md`.
+A: The rich header uses custom dotted fields (`.TAGS`, `.REMEDIATIONTYPE`) that are machine-readable by design. Standard comment-based help can't mix with them. The trade-off is documented in `references/pitfalls.md`.
 
 **Q: Can I customize the design?**
-A: Change values, not names. Adjust token hex values freely — but keep token and style *names* fixed, because shared tooling and tests depend on them.
+A: Change values, not names. Adjust token hex values freely, but keep token and style *names* fixed, because shared tooling and tests depend on them.
 
 ---
 
 ## 🛡 Operational Notes
 
-* **Least privilege** — `.PERMISSIONS` lists only real Graph scopes actually used, or honestly says `None (local SYSTEM context)`
-* **No secrets stored** — settings files never contain passwords or client secrets
-* **Safe by default** — destructive actions support `-WhatIf` / `-Confirm`
-* **Government clouds supported** — Commercial, GCC, GCC-High, and DoD endpoints documented
-* **Culture-safe dates** — `ConvertTo-SafeDateTime` works on any locale, not just en-US
-* **Idempotent remediations** — paired scripts are safe to run twice; they verify the fix after applying it
+* Least privilege: `.PERMISSIONS` lists only real Graph scopes actually used, or honestly says `None (local SYSTEM context)`
+* No secrets stored: settings files never contain passwords or client secrets
+* Safe by default: destructive actions support `-WhatIf` / `-Confirm`
+* Government clouds supported: Commercial, GCC, GCC-High, and DoD endpoints documented
+* Culture-safe dates: `ConvertTo-SafeDateTime` works on any locale, not just en-US
+* Idempotent remediations: paired scripts are safe to run twice; they verify the fix after applying it
 
 ---
 
@@ -605,7 +636,7 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## 👤 Author
 
-**Mohammad Abdulkader Omar**  
+**Mohammad Abdelkader Omar**  
 GitHub: [@mabdulkadr](https://github.com/mabdulkadr)  
 Website: [momar.tech](https://momar.tech)  
 

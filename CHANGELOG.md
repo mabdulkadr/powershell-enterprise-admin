@@ -5,6 +5,32 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ---
 
+## [1.6.0] - 2026-11-22
+
+### Added
+
+- **Smart Routing v2 gates (`scripts/Test-ToolCompliance.ps1` v1.6.0):** OUT-ACTION with report artifacts FAILs, OUT-REPORT without dual CSV+HTML FAILs, PLAT-M365 with HKLM/CIM FAILs; detected route printed as INFO. This finally implements Hardcoded Rule 29, previously prose-only.
+- **Encoding law (`SKILL.md` + `Test-Skill.ps1` v1.3.0):** one rule per file type (`.ps1` UTF-8 **with BOM**, `.md`/`.html`/`.json`/`.sh` UTF-8 **without BOM**). The self-test now FAILs any `.ps1` with non-ASCII bytes and no BOM; all 20 affected scripts were re-saved.
+- **README count guard:** `Test-Skill.ps1` FAILs stale `99/99` and `8 templates` strings; expected output in README updated to the real 126/126 and 12-template inventory.
+- **Duplicate-template guard:** byte-identical files under `templates/` now FAIL the self-test.
+- **`references/routing-legacy.md`:** legacy Type 1/2/3/4 tree and signal table moved out of SKILL.md (55 lines saved).
+- **`references/lessons-archive.md`:** full 147-entry register preserved; the skill-root `lessons-learned.md` keeps the last 20 entries (1218 → 220 lines).
+- **`.github/workflows/ci.yml`:** runs `Test-Skill.ps1` under Windows PowerShell 5.1 and parses every `.ps1` under pwsh 7.
+
+### Changed
+
+- **`Test-ReadmeFidelity.ps1` v1.2.0:** explicit variant→template map (`intune-pair`, `suite` canonical; `intune`, `basic` backward-compatible aliases). The two intentional hardlink duplicates (`readme-intune`, `readme-basic`) were removed; no fidelity behavior is lost.
+- **Compliance gate quality:** alias check now scans code only (comments/here-strings/quoted strings stripped); `gci`/`ft`/`select`/`where` FAIL, `?`/`%` WARN. English-only check covers Arabic, Cyrillic, CJK, Kana, Hangul. Empty-catch, MessageBox, exit-code, and post-verification checks are code-only. Intune pairs FAIL when any of exit 0/1/2 is missing. Self-exemptions keyed on `$PSCommandPath` and helper properties instead of hard-coded filenames.
+- **`Test-Delivery.ps1` v1.2.0:** smoke test requires exit 0 (was 0–2 = PASS), uses a 60-second timeout, does not dot-source the target, skips headless GUI tools, passes `-WhatIf` only with `SupportsShouldProcess`, and runs subprocess gates under Windows PowerShell 5.1.
+- **`SKILL.md`:** frontmatter description shortened to 582 characters with implementation directives moved to the body; lean budget tightened from 900 to 620 lines (actual: 593).
+- Author name and feature/project/requirements sections from the local README edit were preserved.
+
+### Fixed
+
+- Removed undocumented `snippets/` folder containing the stale `Export-ProfessionalHtmlReport` helper (canonical is `Export-StandardHtmlReport`); corrected the last live prose reference in `references/pitfalls.md`.
+- Removed committed `baseline.csv` containing machine-specific absolute paths; docs now instruct generating it on demand.
+- Corrected README folder map to the four canonical README variants (cli/gui/intune-pair/suite).
+
 ---
 
 ## [1.5.0] - 2026-09-01
