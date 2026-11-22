@@ -61,7 +61,7 @@ This skill fixes that. It gives the agent:
 # 📂 Project Structure
 
 ```text
-Powershell-Enterprise-Admin-Skill/
+powershell-enterprise-admin/
 │
 ├── SKILL.md                 # Canonical skill definition and laws
 ├── references\              # Design tokens, patterns, pitfalls, domain guides
@@ -650,6 +650,6 @@ Website: [momar.tech](https://momar.tech)
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
- Built with [**PowerShell Enterprise Admin**](https://github.com/mabdulkadr/powershell-enterprise-admin-skill)
+ Built with [**PowerShell Enterprise Admin**](https://github.com/mabdulkadr/powershell-enterprise-admin)
 
 </div>
