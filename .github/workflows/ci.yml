@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  skill-self-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run skill self-test (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\scripts\Test-Skill.ps1
+
+      - name: Parse every PowerShell file (PowerShell 7)
+        shell: pwsh
+        run: |
+          $errors = 0
+          Get-ChildItem -Recurse -File -Filter '*.ps1' | ForEach-Object {
+            $tokens = $null; $parseErrors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$parseErrors)
+            if ($parseErrors.Count -gt 0) {
+              Write-Error ("{0}: {1}" -f $_.FullName, $parseErrors[0].Message)
+              $script:errors++
+            }
+          }
+          if ($errors -gt 0) { exit 1 }
