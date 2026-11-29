@@ -1,6 +1,6 @@
 ---
 name: powershell-enterprise-admin
-description: 'Build production-grade PowerShell tools with Tailwind Slate WPF GUI, Intune detect/remediate pairs, Graph/Entra automation, AD/WinRM/event-log/printer CLIs, macOS bash, and HTML reports. Use for dashboards, helpdesk tools, DataGrid UIs, dark/light themes, compliance scripts, CSV bulk AD, notification runbooks, professional READMEs, and for auditing or refactoring existing Intune-style PowerShell libraries with automated compliance gates - even when phrased casually like "make me a tool". Skip for one-liners, non-PowerShell languages, or conceptual explanations.'
+description: 'Build production-grade PowerShell tools with Tailwind Slate WPF GUI, Intune detect/remediate pairs and Win32 app custom detection, Graph/Entra automation, AD/WinRM/event-log/printer CLIs, macOS bash, and HTML reports. Use for dashboards, helpdesk tools, DataGrid UIs, dark/light themes, compliance scripts, CSV bulk AD, notification runbooks, professional READMEs, and for auditing or refactoring existing Intune-style PowerShell libraries with automated compliance gates - even when phrased casually like "make me a tool". Skip for one-liners, non-PowerShell languages, or conceptual explanations.'
 ---
 
 # PowerShell Enterprise Admin
@@ -49,8 +49,9 @@ Classify OUTPUT SHAPE first, then PLATFORM. The combination selects template, re
 | Interactive GUI tool | OUT-GUI | dashboard, tool, app, GUI, XAML, DataGrid, theme, helpdesk | WPF Tier 1/2/3, Tailwind Slate, Add-LogLine, Guard-Action. NEVER writes `Reports\` beside the script |
 | Read-only report | OUT-REPORT | Verbs `Get-`/`Export-`/`Test-` + nouns Inventory, Audit, Report, Compliance, Health, Status, Diagnostics. Read-only, returns a dataset | MUST dual-export `Reports\<Name>_yyyyMMdd_HHmmss.csv` (raw) + `.html` (Carbon Dark) with shared timestamp, plus print both paths. See Output Placement |
 | Fix / change action | OUT-ACTION | Verbs `Clear`/`Reset`/`Repair`/`Remove`/`Install`/`Uninstall`/`Restart`/`Enable`/`Disable`/`Invoke`/`Set`/`New`, or nouns fix, remediation, cleanup | Console-only (`Write-Log` + `Format-Table`). MUST NOT contain `Export-StandardHtmlReport` or `Reports\`. No HTML |
+| Win32 app detection | OUT-DETECT | custom detection script, Win32 app, app detected / installed, version check in Intune Apps | Exit 0 = detected, exit 1 = not detected. No `exit 2`, no remediation pair, no HTML |
 
-Precedence: GUI beats REPORT (a dashboard that queries Graph is OUT-GUI, not a report). An Intune detect/remediate pair is always OUT-ACTION x PLAT-INTUNE (detection prints compliance + exit code, no HTML).
+Precedence: GUI beats REPORT (a dashboard that queries Graph is OUT-GUI, not a report). An Intune detect/remediate pair is always OUT-ACTION x PLAT-INTUNE (detection prints compliance + exit code, no HTML). A Win32 app custom detection is always OUT-DETECT x PLAT-WIN: read `references/win32-detection-patterns.md` before writing.
 
 **Axis 2 — Platform (where it runs / what it touches):**
 
@@ -70,9 +71,10 @@ Precedence: GUI beats REPORT (a dashboard that queries Graph is OUT-GUI, not a r
 | OUT-REPORT x PLAT-M365 | same report pair + `scripts/Connect-GraphAuth.ps1` + `scripts/Get-MgGraphAllPages.ps1` | _graph-canonical.md, notification-patterns.md (if scheduled) |
 | OUT-ACTION x PLAT-WIN | `templates/cli-tool.template.ps1`, NO report helper | domain ref (ad/winrm/event-log) |
 | OUT-ACTION x PLAT-INTUNE | `templates/intune-detect.template.ps1` + `templates/intune-remediate.template.ps1` | intune-patterns.md |
+| OUT-DETECT x PLAT-WIN | `templates/win32-detection.template.ps1` | win32-detection-patterns.md |
 | OUT-ACTION x PLAT-M365 | `templates/intune-notification.template.ps1` (runbook) or cli-tool + Graph, NO HTML unless it is a scheduled report | notification-patterns.md |
 
-Worked examples: "mailbox audit report" = OUT-REPORT x PLAT-M365. "Clear print queue" = OUT-ACTION x PLAT-WIN. "Detect stale BitLocker" = OUT-ACTION x PLAT-INTUNE. "Helpdesk dashboard for Entra users" = OUT-GUI x PLAT-M365. "Battery health HTML" = OUT-REPORT x PLAT-WIN. "Disable inactive AD computers" = OUT-ACTION x PLAT-WIN (console table only, no HTML even though it lists computers).
+Worked examples: "mailbox audit report" = OUT-REPORT x PLAT-M365. "Clear print queue" = OUT-ACTION x PLAT-WIN. "Detect stale BitLocker" = OUT-ACTION x PLAT-INTUNE. "Helpdesk dashboard for Entra users" = OUT-GUI x PLAT-M365. "Battery health HTML" = OUT-REPORT x PLAT-WIN. "Disable inactive AD computers" = OUT-ACTION x PLAT-WIN (console table only, no HTML even though it lists computers). "Custom detection script for a Win32 app" = OUT-DETECT x PLAT-WIN.
 
 **When ambiguous, ask the user** with the two axes (e.g. "Report with HTML, or console-only action? Windows local or M365 cloud?").
 
@@ -385,6 +387,7 @@ Every deliverable starts from a copy-paste-ready scaffold in `templates/`, never
 | Type 3 action (OUT-ACTION) | `templates/cli-tool.template.ps1` WITHOUT any report helper |
 | Type 1 WPF GUI tool (Tier 1) | `templates/wpf-gui-tool.template.ps1` (all 19 styles included) |
 | macOS bash script | `templates/macos-script.template.sh` |
+| Win32 app custom detection | `templates/win32-detection.template.ps1` (exit 0/1 only, no pair fields) |
 | READMEs (4 variants) | `templates/readme-*.template.md` |
 
 **LOCK rules:** keep the skeleton (header order, logging block, exit paths, guards,
@@ -570,6 +573,7 @@ Then:
 25. **`references/verification.md`** — Pre-launch verification checklist (XAML, controls, theme, behavior, automated gates)
 26. **`references/routing-legacy.md`** — Legacy Type 1/2/3/4 tree, Type 2 vs 3 signal table, mapping to v2 routes (read only for older docs)
 27. **`references/lessons-archive.md`** - Intentionally empty historical archive; promoted rules live in the skill body and `references/pitfalls.md`
+28. **`references/win32-detection-patterns.md`** - OUT-DETECT mode: Win32 app custom detection, exit 0/1 only, no pair fields, version formats, registry views, Intune portal settings
 
 ---
 

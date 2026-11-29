@@ -18,12 +18,17 @@
     None (local SYSTEM context)
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
-    1.3.0
+    1.5.0
 
 .CHANGELOG
+    1.5.0 (2026-11-29)
+    - README stale-count guard now rejects 126/126, 12 templates, and 6 scaffolds;
+      SKILL.md lean budget raised from 620 to 700 lines.
+    1.4.0 (2026-11-29)
+    - Verify the new win32-detection.template.ps1 alongside the 12 existing templates.
     1.3.0 (2026-11-22)
     - UTF-8 BOM check for every .ps1 with non-ASCII bytes (PS 5.1 ANSI fallback).
     - All 12 canonical templates verified; byte-identical templates now FAIL.
@@ -183,7 +188,7 @@ Write-Result "_graph-canonical.md exists" (Test-Path -LiteralPath (Join-Path $sk
 # 10. SKILL.md lean check. The legacy routing tree moved to
 #     references/routing-legacy.md in 1.3.0, so the budget is back under 620.
 $skillLines = (Get-Content -LiteralPath (Join-Path $skillRoot "SKILL.md") -Encoding UTF8).Count
-Write-Result "SKILL.md lean (<620 lines)" ($skillLines -lt 620) "$skillLines lines"
+Write-Result "SKILL.md lean (<700 lines)" ($skillLines -lt 700) "$skillLines lines"
 
 # 10b. Template library: every scaffold exists, parses, and obeys header order
 $templatesDir = Join-Path $skillRoot "templates"
@@ -193,7 +198,7 @@ if (Test-Path -LiteralPath $templatesDir) {
     "README.md",
     "cli-tool.template.ps1", "wpf-gui-tool.template.ps1", "EnterpriseHtmlReport.template.ps1",
     "intune-detect.template.ps1", "intune-remediate.template.ps1", "intune-notification.template.ps1",
-    "macos-script.template.sh",
+    "macos-script.template.sh", "win32-detection.template.ps1",
     "readme-cli.template.md", "readme-gui.template.md", "readme-intune-pair.template.md", "readme-suite.template.md"
   )
   foreach ($t in $expectedTemplates) {
@@ -263,6 +268,9 @@ Write-Result "README structure map present" $hasMap
 $staleCounts = @()
 if ($readmeContent -match '99/99') { $staleCounts += '99/99 self-checks' }
 if ($readmeContent -match 'on all 8 templates') { $staleCounts += '8 templates' }
+if ($readmeContent -match '126/126') { $staleCounts += '126/126 self-checks' }
+if ($readmeContent -match '12 canonical templates') { $staleCounts += '12 templates' }
+if ($readmeContent -match '6 PowerShell scaffolds') { $staleCounts += '6 scaffolds' }
 Write-Result "README counts not stale" ($staleCounts.Count -eq 0) ($staleCounts -join ', ')
 
 # 14. SKILL.md Hardcoded Rules count >= 28

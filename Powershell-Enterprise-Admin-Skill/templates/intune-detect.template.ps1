@@ -34,7 +34,7 @@
     Only list real Graph scopes if this script calls Graph API.
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0

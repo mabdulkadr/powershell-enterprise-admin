@@ -31,7 +31,7 @@
     None (local execution)
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0

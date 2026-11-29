@@ -21,7 +21,7 @@
     Graph: Mail.Send (application permission for runbooks)
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.0.0

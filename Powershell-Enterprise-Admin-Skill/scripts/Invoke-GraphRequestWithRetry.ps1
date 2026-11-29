@@ -20,7 +20,7 @@
     None (local execution)
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.1.0

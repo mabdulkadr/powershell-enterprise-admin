@@ -35,12 +35,20 @@
     Standard user (no elevation required)
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
-    1.6.0
+    1.8.0
 
 .CHANGELOG
+    1.8.0 (2026-11-29)
+    - Win32 detection mode now requires BOTH Win32 and Detection in .TAGS, avoiding
+      false positives on tools merely tagged Win32.
+    - Empty or unreadable files now produce a clean FAIL instead of a parser exception.
+    1.7.0 (2026-11-29)
+    - Win32 detection mode: scripts with .TAGS containing Win32 and Detection are
+      validated as OUT-DETECT (exit 0/1 only), never as Proactive Remediation pairs.
+      Pair fields and exit 2 are no longer required for these scripts.
     1.6.0 (2026-11-22)
     - Smart Routing v2 gates implemented: OUT-ACTION with report artifacts FAILs,
       OUT-REPORT without dual CSV+HTML FAILs, PLAT-M365 with device APIs FAILs.
@@ -72,7 +80,7 @@
     README contract, and Intune pair headers.
 
 .LASTUPDATE
-    2026-11-22
+    2026-11-29
 
 .EXAMPLE
     .\Test-ToolCompliance.ps1 -ToolPath C:\Pairs\detect-bitlocker.ps1, C:\Pairs\remediate-bitlocker.ps1
@@ -165,6 +173,10 @@ foreach ($toolFile in $ToolPath) {
 
     $fileName = Split-Path $toolFile -Leaf
     $content  = Get-Content -LiteralPath $toolFile -Raw -Encoding UTF8
+    if ([string]::IsNullOrWhiteSpace($content)) {
+        Write-Check -Status 'FAIL' -Name 'File has content' -Detail 'Empty or unreadable file'
+        continue
+    }
     $resolvedTool = (Resolve-Path -LiteralPath $toolFile).Path
     $isSelf   = ($selfPath -and $resolvedTool -eq $selfPath)
 
@@ -177,6 +189,13 @@ foreach ($toolFile in $ToolPath) {
 
     $isGui   = Test-IsGuiScript -Content $content -FileName $fileName -IsSelf $isSelf
     $isPair  = Test-IsIntunePairMember -FileName $fileName
+    # Win32 app custom detection is NOT a Proactive Remediation pair: it uses only
+    # exit 0/1 and never declares .REMEDIATIONTYPE/.PAIRSCRIPT. Detect it from the
+    # canonical header tags so filenames never have to rely on the detect- prefix.
+    $tagsMatch = [regex]::Match($content, '(?s)<#.*?\.TAGS\s*\r?\n\s*([^\r\n]+)')
+    $tagLine = if ($tagsMatch.Success) { $tagsMatch.Groups[1].Value } else { '' }
+    $isWin32Detection = ($tagLine -match '\bWin32\b') -and ($tagLine -match '\bDetection\b')
+    if ($isWin32Detection) { $isPair = $false }
 
     # ---------------------------------------------------------------
     # Universal checks (every script type)
@@ -396,7 +415,14 @@ foreach ($toolFile in $ToolPath) {
     # Intune pair checks
     # ---------------------------------------------------------------
 
-    if ($isPair) {
+    if ($isWin32Detection) {
+        Write-Check -Status 'PASS' -Name 'Win32 detection mode (exit 0/1 only)' -Detail 'No remediation pair; exit 2 must not be used'
+        $win32Code = (($content -replace '(?s)<#.*?#>', '') -split "`n" | Where-Object { $_ -notmatch '^\s*#' }) -join "`n"
+        if ($win32Code -match '\bexit\s+2\b') {
+            Write-Check -Status 'FAIL' -Name 'No exit 2 in Win32 detection' -Detail 'Win32 custom detection distinguishes detected (0) from not detected (1) only'
+        }
+    }
+    elseif ($isPair) {
         foreach ($field in @('REMEDIATIONTYPE','PAIRSCRIPT')) {
             if ($headerFields -contains $field) {
                 Write-Check -Status 'PASS' -Name ("Pair header field .$field")
@@ -456,6 +482,7 @@ foreach ($toolFile in $ToolPath) {
     # GUI wins; an action pair wins over a generic "Compliance" report tag
     # (remediation scripts often carry both). A pure report tag selects OUT-REPORT.
     if ($isGui) { $route = 'OUT-GUI' }
+    elseif ($isWin32Detection) { $route = 'OUT-DETECT' }
     elseif ($isPair -or $hasActionTags) { $route = 'OUT-ACTION' }
     elseif ($hasReportTags -or $hasHtmlHelper) { $route = 'OUT-REPORT' }
     else { $route = 'OUT-UNDECLARED' }

@@ -167,8 +167,8 @@ Test-Skill
 **Expected output** (last few lines):
 
 ```text
-[PASS] 126/126 self-checks passed
-[PASS] 12 canonical templates present, 6 PowerShell scaffolds parse clean
+[PASS] 131/131 self-checks passed
+[PASS] 13 canonical templates present, 7 PowerShell scaffolds parse clean
 [PASS] No byte-identical templates, no stale README counts
 ```
 
@@ -468,6 +468,7 @@ powershell-enterprise-admin/
 │   ├── patterns.md           #   Code for all 21 canonical patterns
 │   ├── pitfalls.md           #   Documented PS 5.1 crash causes and fixes
 │   ├── icons.md              #   SVG path library (no fonts)
+│   ├── win32-detection-patterns.md # OUT-DETECT: Win32 app custom detection
 │   └── ...                   #   AD, WinRM, event logs, Intune, macOS, packaging
 │
 └── templates/                # Copy-paste scaffolds for every deliverable
@@ -476,6 +477,7 @@ powershell-enterprise-admin/
     ├── intune-detect.template.ps1       # Detection script
     ├── intune-remediate.template.ps1    # Remediation script
     ├── intune-notification.template.ps1 # Notification runbook (Graph Mail API)
+    ├── win32-detection.template.ps1     # Win32 app custom detection (exit 0/1 only)
     ├── EnterpriseHtmlReport.template.ps1# IBM Carbon Dark HTML report (Pattern U)
     ├── macos-script.template.sh         # macOS bash script
     └── readme-*.template.md             # 4 README variants (cli/gui/intune-pair/suite)

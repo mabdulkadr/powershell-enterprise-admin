@@ -5,6 +5,28 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ---
 
+## [1.7.0] - 2026-11-29
+
+### Added
+
+- **Win32 app custom detection mode (`OUT-DETECT`):** new `templates/win32-detection.template.ps1`, `references/win32-detection-patterns.md`, routing entries in `SKILL.md`, and eval #41. Detectors are self-contained, read-only, use exit 0/1 only, and never declare a remediation pair.
+- Version-format guidance for Chrome, 7-Zip, Notepad++ (3-part vs 4-part), and Java (`8u513`) detectors, including explicit registry-view handling.
+
+### Changed
+
+- **`Test-ToolCompliance.ps1` v1.8.0:** OUT-DETECT requires both `Win32` and `Detection` in `.TAGS` (a tool merely tagged `Win32` is no longer misclassified). Pair fields and exit 2 are not required; exit 2 now FAILs for Win32 detection. Empty files produce a clean FAIL instead of an exception. Filename prefix no longer drives classification.
+- **`Test-Delivery.ps1` v1.3.0:** `-ExpectedExitCodes` plus auto-detection lets OUT-DETECT detectors pass the smoke test with exit 0 or 1.
+- **`Test-Skill.ps1` v1.5.0:** verifies 13 templates; stale-count guard rejects `126/126`, `12 templates`, and `6 scaffolds`; SKILL.md lean budget raised to 700 lines.
+- **README:** expected self-test output updated to 131/131 and 13 templates; structure map lists the new template and reference.
+
+### Removed
+
+- All recorded lessons purged from the skill-root register and both lesson reference files (they are now empty scaffolds). Promotion into `SKILL.md` / `references/pitfalls.md` was already complete.
+- Deleted the unused `_work` scratch script, the duplicate nested `tests/Smoke.Tests.ps1`, and the nested CI workflow (its self-test job was merged into the root workflow).
+- `.gitmessage` translated to English; no non-English text remains in the skill.
+
+---
+
 ## [1.6.0] - 2026-11-22
 
 ### Added
@@ -14,7 +36,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 - **README count guard:** `Test-Skill.ps1` FAILs stale `99/99` and `8 templates` strings; expected output in README updated to the real 126/126 and 12-template inventory.
 - **Duplicate-template guard:** byte-identical files under `templates/` now FAIL the self-test.
 - **`references/routing-legacy.md`:** legacy Type 1/2/3/4 tree and signal table moved out of SKILL.md (55 lines saved).
-- **`references/lessons-archive.md`:** full 147-entry register preserved; the skill-root `lessons-learned.md` keeps the last 20 entries (1218 → 220 lines).
+- **`references/lessons-archive.md`:** full 147-entry register preserved at that time; the skill-root `lessons-learned.md` kept the last 20 entries (1218 → 220 lines). Superseded in 1.7.0 - both files are now empty scaffolds.
 - **`.github/workflows/ci.yml`:** runs `Test-Skill.ps1` under Windows PowerShell 5.1 and parses every `.ps1` under pwsh 7.
 
 ### Changed

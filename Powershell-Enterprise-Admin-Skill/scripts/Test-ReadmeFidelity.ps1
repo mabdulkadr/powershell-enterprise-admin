@@ -39,7 +39,7 @@
     Standard user (no elevation required)
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
     1.2.0

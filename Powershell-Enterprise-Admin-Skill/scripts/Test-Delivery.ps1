@@ -24,12 +24,15 @@
     Standard user (no elevation required)
 
 .AUTHOR
-    AI Generated
+    Mohammad Abdelkader Omar
 
 .VERSION
-    1.2.0
+    1.3.0
 
 .CHANGELOG
+    1.3.0 (2026-11-29)
+    - -ExpectedExitCodes lets OUT-DETECT Win32 detectors pass the smoke test with
+      exit 0 (detected) or 1 (not detected). Auto-detected from .TAGS when omitted.
     1.2.0 (2026-11-22)
     - Smoke test now requires exit 0, uses a 60s timeout, and never dot-sources
       the target. GUI tools are skipped (they cannot run headless). -WhatIf is
@@ -46,7 +49,7 @@
       delivery loop into one command.
 
 .LASTUPDATE
-    2026-11-22
+    2026-11-29
 
 .EXAMPLE
     .\Test-Delivery.ps1 -ScriptPath C:\Tools\Disable-IPv6.ps1 -ReadmePath C:\Tools\docs\README.md -SmokeTest
@@ -54,8 +57,9 @@
 
 .NOTES
     - Exit codes: 0 = all stages passed, 1 = any stage failed.
-    - Smoke test requires exit 0; exit 1/2 means the tool reported failure even
-      though it parsed. GUI tools are skipped because they cannot run headless.
+    - Smoke test requires exit 0 by default. OUT-DETECT Win32 detectors accept
+      0 (detected) and 1 (not detected), auto-detected from .TAGS. GUI tools are
+      skipped because they cannot run headless.
     - Strictly read-only apart from the target tool's own WhatIf-safe execution.
 #>
 
@@ -68,6 +72,9 @@ param(
 
     [Parameter(Mandatory = $false, HelpMessage = 'Optional README path for the compliance contract')]
     [string]$ReadmePath,
+
+    [Parameter(Mandatory = $false, HelpMessage = 'Exit codes accepted by the smoke test; default 0, auto-detected as 0,1 for Win32 detection')]
+    [int[]]$ExpectedExitCodes = @(0),
 
     [Parameter(Mandatory = $false, HelpMessage = 'Run the tool under Windows PowerShell 5.1 with -WhatIf')]
     [switch]$SmokeTest
@@ -141,6 +148,13 @@ if ($ReadmePath -and (Test-Path -LiteralPath $ReadmePath)) {
 if ($SmokeTest) {
     Write-Stage "PS 5.1 smoke test"
     $toolText = Get-Content -LiteralPath $ScriptPath -Raw -Encoding UTF8
+    $tagsMatch = [regex]::Match($toolText, '(?s)<#.*?\.TAGS\s*\r?\n\s*([^\r\n]+)')
+    $tagLine = if ($tagsMatch.Success) { $tagsMatch.Groups[1].Value } else { '' }
+    if (-not $PSBoundParameters.ContainsKey('ExpectedExitCodes') -and
+        $tagLine -match '\bWin32\b' -and $tagLine -match '\bDetection\b') {
+        $ExpectedExitCodes = @(0, 1)
+        Write-Host "  [INFO] Win32 detection: accepting exit 0 (detected) and 1 (not detected)" -ForegroundColor Cyan
+    }
     $isGuiTool = ($toolText -match 'XamlReader|System\.Windows\.Markup') -and ($toolText -match 'ShowDialog\s*\(')
     if ($isGuiTool) {
         Write-Host "  [SKIP] GUI tool - a window cannot be shown in a headless smoke test" -ForegroundColor DarkGray
@@ -164,11 +178,11 @@ if ($SmokeTest) {
             else {
                 foreach ($line in @(Get-Content -LiteralPath $stdout -ErrorAction SilentlyContinue | Select-Object -Last 4)) { Write-Host ("  | {0}" -f $line) -ForegroundColor DarkGray }
                 foreach ($line in @(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | Select-Object -Last 4)) { Write-Host ("  | {0}" -f $line) -ForegroundColor DarkGray }
-                if ($proc.ExitCode -ne 0) {
-                    Add-Failure "PS 5.1 exited with $($proc.ExitCode) - the tool reported failure or used pwsh-only syntax"
+                if ($proc.ExitCode -notin $ExpectedExitCodes) {
+                    Add-Failure "PS 5.1 exited with $($proc.ExitCode) - expected one of $($ExpectedExitCodes -join ',')"
                 }
                 else {
-                    Write-Host "  [PASS] PS 5.1 ran to completion (exit 0)" -ForegroundColor Green
+                    Write-Host "  [PASS] PS 5.1 ran to completion (exit $($proc.ExitCode))" -ForegroundColor Green
                 }
             }
         }
