@@ -5,6 +5,18 @@ on:
   pull_request:
 
 jobs:
+  skill-self-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble skill root for self-test
+        shell: pwsh
+        run: |
+          Copy-Item -Path SKILL.md, README.md, CHANGELOG.md, lessons-learned.md -Destination 'Powershell-Enterprise-Admin-Skill' -Force
+      - name: Run skill self-test (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\Powershell-Enterprise-Admin-Skill\scripts\Test-Skill.ps1
+
   powershell-smoke:
     runs-on: windows-latest
     steps:

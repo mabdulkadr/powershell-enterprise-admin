@@ -469,7 +469,7 @@ Full templates and section examples → `references/readme-template.md` (canonic
 
 ## Hardcoded Rules From The Lessons Learned Register (READ BEFORE WRITING)
 
-These 37 non-negotiable rules are extracted from `lessons-learned.md` because they represent recurring real-world failure modes.
+These 37 non-negotiable rules are codified here because they represent recurring real-world failure modes.
 
 ### A. File I/O & Character Encoding
 1. **Encoding is per file type** — `.ps1`/`.psm1`: UTF-8 **with BOM** via `[System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($true))` (PS 5.1 needs it whenever a non-ASCII byte is present). `.md`/`.html`/`.json`/`.sh`: UTF-8 **without BOM** via `...[System.Text.UTF8Encoding]::new($false)`. Never pipe emoji here-strings through `Set-Content`.
@@ -530,9 +530,9 @@ These 37 non-negotiable rules are extracted from `lessons-learned.md` because th
 
 This skill learns from its own mistakes. The **Lessons Learned Register** lives INSIDE the skill at `<skill-dir>/lessons-learned.md`; it is global and applies to every script, tool, and project the skill touches. Do not create project-local copies; one shared register means a lesson learned in one project protects every future build.
 
-**Before building:** read the recent entries at the tail of `<skill-dir>/lessons-learned.md`. Older, already-promoted entries live in `references/lessons-archive.md`; consult it only for a root-cause search. If a listed lesson applies to the current task, follow its rule.
+**Before building:** read the recent entries at the tail of `<skill-dir>/lessons-learned.md`. The historical archive (`references/lessons-archive.md`) is intentionally empty; promoted rules live in `SKILL.md` and `references/pitfalls.md`. If a listed lesson applies to the current task, follow its rule.
 
-**Append an entry immediately** when: the user corrected your output; a script crashed at runtime; you hit a pitfall missing from `references/pitfalls.md`; you found a new environment constraint. Format + worked example: `references/lessons-learned.md`. Rules: dedupe first; evidence-based; one line per field. To promote a twice-proven rule into `references/pitfalls.md`, ask the user; never edit references unilaterally.
+**Append an entry immediately** when: the user corrected your output; a script crashed at runtime; you hit a pitfall missing from `references/pitfalls.md`; you found a new environment constraint. Format + worked example: `<skill-dir>/lessons-learned.md`. Rules: dedupe first; evidence-based; one line per field. To promote a twice-proven rule into `references/pitfalls.md`, ask the user; never edit references unilaterally.
 
 ---
 
@@ -561,7 +561,7 @@ Then:
 16. **`references/event-log-patterns.md`** — Windows Event Log patterns
 17. **`references/macos-patterns.md`** — macOS bash script patterns
 18. **`references/readme-template.md`** — Professional README.md template (4 variants, canonical for `SKILL.md` README section)
-19. **`references/lessons-learned.md`** — Lessons Learned Register format, triggers, and worked example
+19. **`references/lessons-learned.md`** - Intentionally empty; the register format, triggers, and worked example live in the skill-root `lessons-learned.md`
 20. **`references/advanced-capabilities.md`** — Communication Style + advanced scenarios (multi-window tools, REST API backends, self-updating tools, bulk operations, plugin architecture)
 21. **`references/exe-packaging.md`** — Ship as .exe: Enterprise patterns CodeDOM compilation, Authenticode signing, icon embedding, companion bundling, PSGallery publishing
 22. **`templates/`** - Copy-paste-ready scaffolds for every deliverable (Intune detect/remediate/notification, CLI, WPF GUI with all 19 styles, macOS, 4 README variants) + guide. TEMPLATE LOCK: copy first, customize placeholders only
@@ -569,7 +569,7 @@ Then:
 24. **`references/cli-progress.md`** — `Write-Progress` when-to-use table + verbatim pattern + Write-Log pairing
 25. **`references/verification.md`** — Pre-launch verification checklist (XAML, controls, theme, behavior, automated gates)
 26. **`references/routing-legacy.md`** — Legacy Type 1/2/3/4 tree, Type 2 vs 3 signal table, mapping to v2 routes (read only for older docs)
-27. **`references/lessons-archive.md`** — Full historical Lessons Learned register; the skill-root register keeps only the most recent entries
+27. **`references/lessons-archive.md`** - Intentionally empty historical archive; promoted rules live in the skill body and `references/pitfalls.md`
 
 ---
 
