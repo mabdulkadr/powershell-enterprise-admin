@@ -175,7 +175,7 @@ function Invoke-FixTarget {
 function Test-FixApplied {
     # Re-check the same condition(s) the detector used. Return $true only
     # when the observed state now matches the compliant definition.
-    return $true   # TODO: replace with real verification
+    return $true   # CUSTOMIZE: replace with real verification
 }
 
 # ============================================================================
@@ -202,7 +202,7 @@ try {
     $targetCount        = 0
 
     Write-RemediationLog "Executing remediation actions..." -Level 'Info'
-    # TODO: replace with real per-target fixes, e.g.:
+    # CUSTOMIZE: replace with real per-target fixes, e.g.:
     #   $targetCount++
     #   Invoke-FixTarget -TargetName 'Service WSearch' -Fix { Start-Service WSearch -ErrorAction Stop }
 

@@ -75,7 +75,7 @@ Invoke-Command -ComputerName "SERVER01" -ScriptBlock { $env:COMPUTERNAME }
 
 ```powershell
 # Add to TrustedHosts list (workgroup machines)
-Set-Item WSMan:\localhost\Client\TrustedHosts -Value "*.contoso.local" -Force
+Set-Item WSMan:\localhost\Client\TrustedHosts -Value "*.contoso.com" -Force
 
 # Or per-machine
 Set-Item WSMan:\localhost\Client\TrustedHosts -Value "WORKGROUP-MACHINE01" -Force

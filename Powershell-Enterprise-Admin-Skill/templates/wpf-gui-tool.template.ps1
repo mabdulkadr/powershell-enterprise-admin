@@ -653,7 +653,7 @@ $xaml = @'
                         <StackPanel>
                             <TextBlock FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" Margin="0,0,0,2">[ToolName]</TextBlock>
                             <TextBlock Text="Version 1.0" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" FontWeight="SemiBold" />
-                            <!-- TODO: update version text above; add author Hyperlink if desired -->
+                            <!-- CUSTOMIZE: update version text above; add author Hyperlink if desired -->
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -667,7 +667,7 @@ $xaml = @'
                                 <TextBlock Text="Dashboard" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <!-- TODO: duplicate this button per page and pair it inside Set-ActivePage -->
+                        <!-- CUSTOMIZE: duplicate this button per page and pair it inside Set-ActivePage -->
                     </StackPanel>
                 </ScrollViewer>
             </DockPanel>
@@ -697,7 +697,7 @@ $xaml = @'
 
         <!-- ROW 1: CONTENT -->
         <Grid Grid.Row="1" Margin="24,8,24,8">
-            <!-- TODO: main content area - Cards, StatCards, forms, grids -->
+            <!-- CUSTOMIZE: main content area - Cards, StatCards, forms, grids -->
             <Grid x:Name="PageDashboard">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" /><RowDefinition Height="*" />
@@ -1060,7 +1060,7 @@ function Format-FileSize {
 function Set-UIState {
     [CmdletBinding()]
     param([bool]$IsProcessing)
-    # TODO: add your action buttons to the disable list below
+    # CUSTOMIZE: add your action buttons to the disable list below
     if ($script:ProgressBar) {
         $script:ProgressBar.IsIndeterminate = $IsProcessing
         if (-not $IsProcessing) { $script:ProgressBar.Value = 0 }
@@ -1173,7 +1173,7 @@ function Set-ActivePage {
             $script:NavBtnDashboard.FontWeight = [System.Windows.FontWeights]::SemiBold
         }
     }
-    # TODO: duplicate this block per additional nav button / page pair.
+    # CUSTOMIZE: duplicate this block per additional nav button / page pair.
     if ($script:PageDashboard) {
         $script:PageDashboard.Visibility = if ($TabName -eq 'Dashboard') { 'Visible' } else { 'Collapsed' }
     }
@@ -1209,7 +1209,7 @@ $script:btnThemeToggle.Add_Click({
     }
 }) | Out-Null
 
-# TODO: wire additional buttons here using the identical guard pattern.
+# CUSTOMIZE: wire additional buttons here using the identical guard pattern.
 # Long operations MUST use Start-Job + DispatcherTimer (Pattern B) or an async
 # runspace (Pattern C) - NEVER block the dispatcher thread.
 
@@ -1262,7 +1262,7 @@ $script:Window.Add_Closing({
     Add-LogLine 'Closing - cleaning up background resources' 'INFO'
     if ($script:clockTimer) { $script:clockTimer.IsEnabled = $false }
     Save-UserSettings -Settings @{ Theme = $(if ($script:isDarkMode) { 'Dark' } else { 'Light' }) }
-    # TODO: stop/remove background jobs and runspaces here (Pattern B/C cleanup).
+    # CUSTOMIZE: stop/remove background jobs and runspaces here (Pattern B/C cleanup).
 })
 
 [void]$script:Window.ShowDialog()

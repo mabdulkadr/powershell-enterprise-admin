@@ -62,7 +62,7 @@ require_root() {
 # ----------------------------------------------------------------------------
 check_prerequisites() {
     local missing=()
-    # TODO: add required commands, e.g.: command -v PlistBuddy >/dev/null 2>&1 || missing+=("PlistBuddy")
+    # CUSTOMIZE: add required commands, e.g.: command -v PlistBuddy >/dev/null 2>&1 || missing+=("PlistBuddy")
     if [[ ${#missing[@]} -gt 0 ]]; then
         log_message "ERROR" "Missing prerequisites: ${missing[*]}"
         finish_script 1 "ERROR" "Missing prerequisites: ${missing[*]}"
@@ -79,7 +79,7 @@ main() {
     require_root
     check_prerequisites
 
-    # TODO: implement the real work here. Prefer:
+    # CUSTOMIZE: implement the real work here. Prefer:
     #   - defaults read/write and PlistBuddy for plist operations (never raw edits)
     #   - collect results into RESULT variable for reporting
     RESULT="not implemented"
