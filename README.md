@@ -6,13 +6,11 @@
 
 One standard. Every tool looks, runs, and logs the same way — production-grade, every time.
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20-0F172A?style=for-the-badge)](#-works-on)
-[![UI](https://img.shields.io/badge/UI-WPF%20Tailwind%20Slate-3B82F6?style=for-the-badge&logo=windows&logoColor=white)](#-design-system)
-[![Theme](https://img.shields.io/badge/Theme-Light%20%2F%20Dark-8B5CF6?style=for-the-badge)](#-design-system)
-[![Evals](https://img.shields.io/badge/Evals-40%20Scenarios-10B981?style=for-the-badge)](#-test-everything)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](#-license)
-[![Version](https://img.shields.io/badge/Version-1.6.0-334155?style=for-the-badge)](CHANGELOG.md)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue?style=flat-square&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-lightgrey?style=flat-square)](#-works-on)
+[![CI](https://github.com/mabdulkadr/powershell-enterprise-admin/actions/workflows/ci.yml/badge.svg)](https://github.com/mabdulkadr/powershell-enterprise-admin/actions)
+[![Version](https://img.shields.io/badge/Version-1.6.0-informational?style=flat-square)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 [Overview](#-overview) • [How It Works](#-how-it-works) • [Quick Start](#-quick-start) • [12 Laws](#-the-12-laws) • [Design System](#-design-system) • [Examples & Use Cases](#-examples--use-cases--real-prompts-real-tools) • [FAQ](#-faq)
 
@@ -20,7 +18,7 @@ One standard. Every tool looks, runs, and logs the same way — production-grade
 
 ---
 
-## 📖 Overview
+## 📋 Overview
 
 ### What is a "skill"?
 
@@ -50,7 +48,30 @@ This skill fixes that. It gives the agent:
 
 ---
 
-# ✨ Core Features
+## 📑 Contents
+
+- [📋 Overview](#-overview)
+- [✨ Features](#-features)
+- [🗂️ Project Structure](#%EF%B8%8F-project-structure)
+- [⚙️ Requirements](#%EF%B8%8F-requirements)
+- [🔄 How It Works](#-how-it-works)
+- [🚀 Quick Start](#-quick-start)
+- [📝 Examples & Use Cases](#-examples--use-cases--real-prompts-real-tools)
+- [🗂️ Folder Map](#%EF%B8%8F-folder-map)
+- [⚖️ The 12 Laws](#%EF%B8%8F-the-12-laws)
+- [🎨 Design System](#-design-system)
+- [🧪 Test Everything](#-test-everything)
+- [❓ FAQ](#-faq)
+- [🛡️ Safety](#%EF%B8%8F-safety)
+- [📜 Changelog](#-changelog)
+- [🤝 Contributing](#-contributing)
+- [👤 Author](#-author)
+- [📄 License](#-license)
+- [⚠️ Disclaimer](#%EF%B8%8F-disclaimer)
+
+---
+
+## ✨ Features
 
 * One enterprise standard for CLI, Intune, and WPF GUI PowerShell tools.
 * The 12 Non-Negotiable Laws, 21 canonical patterns, and fixed design tokens.
@@ -58,7 +79,7 @@ This skill fixes that. It gives the agent:
 
 ---
 
-# 📂 Project Structure
+## 🗂️ Project Structure
 
 ```text
 powershell-enterprise-admin/
@@ -74,7 +95,7 @@ powershell-enterprise-admin/
 
 ---
 
-# ⚙️ Requirements
+## ⚙️ Requirements
 
 * An AI coding agent that can load skills (OpenCode, Claude Code, Cursor, Copilot).
 * Windows with PowerShell 5.1+ for generated tools; no runtime needed to read this skill.
@@ -281,17 +302,17 @@ Once you've confirmed the skill works on one tool, you can tune it:
 
 | What | Where | When |
 |------|-------|------|
-| **Design tokens** (colors, spacing, fonts) | `references/design-tokens.md` | Only if your brand differs from Tailwind Slate |
-| **HTML report design** | `templates/EnterpriseHtmlReport.template.ps1` | Only if you want a different executive-report look |
-| **WPF styles** (the 19 required) | `references/xaml-styles.md` | Almost never — copy verbatim per Identity Lock |
-| **Log paths per script type** | `references/_logging-canonical.md` | Only if your enterprise has a mandated log share |
+| **Design tokens** (colors, spacing, fonts) | `Powershell-Enterprise-Admin-Skill/references/design-tokens.md` | Only if your brand differs from Tailwind Slate |
+| **HTML report design** | `Powershell-Enterprise-Admin-Skill/templates/EnterpriseHtmlReport.template.ps1` | Only if you want a different executive-report look |
+| **WPF styles** (the 19 required) | `Powershell-Enterprise-Admin-Skill/references/xaml-styles.md` | Almost never — copy verbatim per Identity Lock |
+| **Log paths per script type** | `Powershell-Enterprise-Admin-Skill/references/_logging-canonical.md` | Only if your enterprise has a mandated log share |
 | **Author/brand** | `SKILL.md` § Identity Lock + canonical author block in each README | If you're forking for an organization |
 
 > **Don't change names.** You can change values (hex colors, font sizes, log paths) freely. You cannot change names (`BtnBase`, `BackgroundBrush`, `Write-Log`, `Add-LogLine`) — the gates and the canonical helpers all depend on those names. Changing them silently breaks every delivered tool.
 
 ---
 
-## 💬 Examples & Use Cases — Real Prompts, Real Tools
+## 📝 Examples & Use Cases — Real Prompts, Real Tools
 
 Below are 30+ tested prompts organized by the type of deliverable you need. Every prompt was written the way a real operator would type it: casual, with context, and asking for the same thing three different ways so you can see how the skill matches intent, not keywords. Copy any of them verbatim or paraphrase to your situation.
 
@@ -433,7 +454,7 @@ The model can also review, audit, and refactor existing code. The canonical gate
 
 ---
 
-## 📂 Folder Map
+## 🗂️ Folder Map
 
 ```text
 powershell-enterprise-admin/
@@ -487,7 +508,7 @@ powershell-enterprise-admin/
 
 ---
 
-## 📜 The 12 Laws
+## ⚖️ The 12 Laws
 
 Twelve simple rules. Break one and the tool is rejected. None are arbitrary; each law exists because of a real production bug it prevents.
 
@@ -546,7 +567,7 @@ Inputs:      InputBox, StyledCheckBox, StyledComboBox, FieldLabel
 Console:     LiveMessageCenterBox (dark terminal-style log viewer)
 ```
 
-Full XAML for all of them: [`references/xaml-styles.md`](references/xaml-styles.md)
+Full XAML for all of them: [Powershell-Enterprise-Admin-Skill/references/xaml-styles.md](Powershell-Enterprise-Admin-Skill/references/xaml-styles.md)
 
 ---
 
@@ -603,15 +624,14 @@ A: Correct. Any operation longer than a moment runs in a background job (`Start-
 A: The skill instructs the agent to ask you before building. For example, "Graph API + dashboard" could mean a GUI tool (Type 1) or a cloud script (Type 2). Guessing wrong wastes a whole build.
 
 **Q: Why does `Get-Help` show nothing on generated scripts?**
-A: The rich header uses custom dotted fields (`.TAGS`, `.REMEDIATIONTYPE`) that are machine-readable by design. Standard comment-based help can't mix with them. The trade-off is documented in `references/pitfalls.md`.
+A: The rich header uses custom dotted fields (`.TAGS`, `.REMEDIATIONTYPE`) that are machine-readable by design. Standard comment-based help can't mix with them. The trade-off is documented in `Powershell-Enterprise-Admin-Skill/references/pitfalls.md`.
 
 **Q: Can I customize the design?**
 A: Change values, not names. Adjust token hex values freely, but keep token and style *names* fixed, because shared tooling and tests depend on them.
 
 ---
 
-## 🛡 Operational Notes
-
+## 🛡️ Safety
 * Least privilege: `.PERMISSIONS` lists only real Graph scopes actually used, or honestly says `None (local SYSTEM context)`
 * No secrets stored: settings files never contain passwords or client secrets
 * Safe by default: destructive actions support `-WhatIf` / `-Confirm`
@@ -621,7 +641,37 @@ A: Change values, not names. Adjust token hex values freely, but keep token and 
 
 ---
 
-## ⚠ Disclaimer
+## 📜 Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the version history of this skill.
+
+---
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please open an issue before large changes.
+
+---
+
+## 👤 Author
+
+**Mohammad Abdelkader Omar**
+
+GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
+
+Website: [momar.tech](https://momar.tech)
+
+Tool page: [PowerShell Enterprise Admin Skill on momar.tech](https://www.momar.tech/p/powershell-enterprise-admin-skill-tool.html)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## ⚠️ Disclaimer
 
 This skill and every script it generates are provided as-is with no warranty
 of any kind. Test generated tools in a staging environment before deploying to
@@ -630,25 +680,11 @@ resulting from their use.
 
 ---
 
-## 📜 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-## 👤 Author
-
-**Mohammad Abdelkader Omar**  
-GitHub: [@mabdulkadr](https://github.com/mabdulkadr)  
-Website: [momar.tech](https://momar.tech)  
-
----
-
 <div align="center">
 
-⭐ **If this skill saves you time, star the repo — it helps others find it.**
+**⭐ If this skill saves you time, star the repo — it helps others find it.**
 
-[Report an Issue](../../issues) · [momar.tech](https://momar.tech)
+[Report an Issue](https://github.com/mabdulkadr/powershell-enterprise-admin/issues) · [momar.tech](https://momar.tech)
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
