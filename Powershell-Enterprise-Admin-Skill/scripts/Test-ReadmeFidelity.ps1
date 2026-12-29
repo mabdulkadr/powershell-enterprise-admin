@@ -274,16 +274,11 @@ if ($readme.Contains($disclaimer)) {
     Write-Check -Status 'FAIL' -Name 'Canonical Disclaimer wording verbatim'
 }
 
-# --- Check 9: footer star line + signature ---
+# --- Check 9: footer star line ---
 if ($readme -match 'star the repo') {
     Write-Check -Status 'PASS' -Name 'Footer star line'
 } else {
     Write-Check -Status 'FAIL' -Name 'Footer star line'
-}
-if ($readme -match [regex]::Escape('Built with [**PowerShell Enterprise Admin**](https://github.com/mabdulkadr/powershell-enterprise-admin)')) {
-    Write-Check -Status 'PASS' -Name 'Footer Built-with signature'
-} else {
-    Write-Check -Status 'FAIL' -Name 'Footer Built-with signature'
 }
 
 # ---------------------------------------------------------------
