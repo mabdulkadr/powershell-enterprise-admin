@@ -5,6 +5,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ---
 
+## [Unreleased]
+
+### Removed
+
+- `Test-ReadmeFidelity.ps1`: removed the "Footer Built-with signature" check. The owner ordered the "Built with PowerShell Enterprise Admin" attribution line removed from all repository documentation, so requiring its presence in generated READMEs contradicted that order. All other fidelity checks are unchanged. (2026-12-29)
+
+---
 ## [1.7.0] - 2026-11-29
 
 ### Added
