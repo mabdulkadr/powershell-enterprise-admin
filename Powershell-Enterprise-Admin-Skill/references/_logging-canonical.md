@@ -64,7 +64,7 @@ RepairKB5124008SecureChannel | Detection | 2026-09-14 09:31:34
 ==============================================================================
 Log file ready: C:\IntuneLogs\...\RepairKB5124008SecureChannel-Detection.txt
 Detection started
-Domain: contoso.local
+Domain: contoso.com
 Hotfix KB5124008 is not installed. KB5124008 secure channel check is not applicable.
 Compliant - no KB5124008 secure channel regression detected
 ```

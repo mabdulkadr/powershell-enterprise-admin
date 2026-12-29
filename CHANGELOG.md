@@ -7,6 +7,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 
 ## [Unreleased]
 
+### Added
+
+- CONTRIBUTING.md (unified), SECURITY.md, GitHub issue and pull request templates, and a unified PowerShell quality workflow (Parse gate blocking; PSScriptAnalyzer warnings only).
+
+### Changed
+
+- Root README standardised to the unified template (real CI badge, Contents section, binding README tail with the momar.tech tool-page link). Fixed the WPF styles path in the README index table to the real location (`Powershell-Enterprise-Admin-Skill/references/xaml-styles.md`).
+- Template placeholder comments reworded from `TODO:` to `CUSTOMIZE:` (the markers are instructions for the template user, not unfinished work), and the templates README wording updated to match.
+- Documentation examples in the canonical references now use `contoso.com` instead of `contoso.local` (log header example and the WinRM TrustedHosts example).
+
 ### Removed
 
 - `Test-ReadmeFidelity.ps1`: removed the "Footer Built-with signature" check. The owner ordered the "Built with PowerShell Enterprise Admin" attribution line removed from all repository documentation, so requiring its presence in generated READMEs contradicted that order. All other fidelity checks are unchanged. (2026-12-29)

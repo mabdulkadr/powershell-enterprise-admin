@@ -9,7 +9,7 @@ deliverable from an empty file**: copy the matching template, rename, fill the
 1. **Copy first.** Pick the template from the map below before writing any code.
 2. **Keep the skeleton.** Header order, logging block, exit paths, guard patterns,
    and lifecycle blocks are load-bearing; extend them, never delete or rewrite them.
-3. **Fill only the marked regions.** `TODO:` comments and `[Bracketed]` placeholders
+3. **Fill only the marked regions.** `CUSTOMIZE:` comments and `[Bracketed]` placeholders
    are the customization surface.
 4. **Prove adherence.** Every generated `.ps1` must pass
    `scripts/Test-ToolCompliance.ps1`. Because the templates themselves pass it,
@@ -37,7 +37,7 @@ deliverable from an empty file**: copy the matching template, rename, fill the
 Copy-Item templates\intune-detect.template.ps1   MySolution\detect-bitlocker.ps1
 Copy-Item templates\intune-remediate.template.ps1 MySolution\remediate-bitlocker.ps1
 
-# 2. Fill [Placeholders] and TODO regions; update .PAIRSCRIPT on both halves.
+# 2. Fill [Placeholders] and CUSTOMIZE regions; update .PAIRSCRIPT on both halves.
 
 # 3. Verify
 .\scripts\Test-ToolCompliance.ps1 -ToolPath MySolution\detect-bitlocker.ps1, MySolution\remediate-bitlocker.ps1 -ReadmePath MySolution\README.md

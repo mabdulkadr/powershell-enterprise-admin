@@ -68,7 +68,7 @@ param(
     [Parameter(Mandatory = $false, HelpMessage = 'Describe this switch mode for Get-Help.')]
     [switch]$ExtraMode
 
-    # TODO: replace the sample parameters above with the tool's real parameters.
+    # CUSTOMIZE: replace the sample parameters above with the tool's real parameters.
 )
 
 $ErrorActionPreference = 'Stop'
@@ -120,7 +120,7 @@ function Invoke-TargetAction {
         if (-not $PSCmdlet.ShouldProcess($TargetName, '[describe action]')) {
             return [PSCustomObject]@{ Target = $TargetName; Success = $true; Skipped = $true }
         }
-        # TODO: real action here (-ErrorAction Stop inside try)
+        # CUSTOMIZE: real action here (-ErrorAction Stop inside try)
         return [PSCustomObject]@{ Target = $TargetName; Success = $true; Skipped = $false }
     }
     catch {
@@ -145,7 +145,7 @@ try {
     $isElevated = Test-IsElevated
     Write-Log -Message "Elevated: $isElevated" -Level 'INFO'
 
-    # TODO: build target list; process each with Invoke-TargetAction:
+    # CUSTOMIZE: build target list; process each with Invoke-TargetAction:
     #   $targets = @('localhost')  # or the actual target set
     #   $results = @($targets | ForEach-Object { Invoke-TargetAction -TargetName $_ })
     #   Write-Summary -Results $results
