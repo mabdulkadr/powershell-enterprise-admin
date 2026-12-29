@@ -127,7 +127,7 @@ if (-not (Test-Path -LiteralPath $_canonicalSend)) {
 
 # Computes alert metrics against thresholds - customize data source here.
 function Get-AlertAnalysis {
-    # TODO: query your data source, evaluate rules, return:
+    # CUSTOMIZE: query your data source, evaluate rules, return:
     #   [PSCustomObject]@{ AlertCount = N; Findings = @( ...rows... ); Summary = 'text' }
     return [PSCustomObject]@{ AlertCount = 0; Findings = @(); Summary = 'No findings' }
 }

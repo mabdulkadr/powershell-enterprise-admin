@@ -261,7 +261,7 @@ function Get-NormalizedVersion {
 # ============================================================================
 # DETECTION LOGIC
 # Returns an empty list when detected; reason strings otherwise. Never modifies the system.
-# TODO: replace the example registry/file probes with the target app's real sources.
+# CUSTOMIZE: replace the example registry/file probes with the target app's real sources.
 # ============================================================================
 
 function Test-DetectionState {
