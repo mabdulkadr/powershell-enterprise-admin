@@ -682,7 +682,7 @@ resulting from their use.
 
 <div align="center">
 
-**⭐ If this skill saves you time, star the repo — it helps others find it.**
+⭐ ⭐ If this skill saves you time, star the repo — it helps others find it.**
 
 [Report an Issue](https://github.com/mabdulkadr/powershell-enterprise-admin/issues) · [momar.tech](https://momar.tech)
 
