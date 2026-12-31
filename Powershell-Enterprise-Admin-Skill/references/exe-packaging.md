@@ -119,9 +119,9 @@ Standalone CLI/GUI tools can ship as `Install-Script` packages (the Enterprise D
 
 .AUTHOR Mohammad Abdulkader Omar
 
-.PROJECTURI https://github.com/mabdulkadr/YourRepo
+.PROJECTURI https://github.com/mabdulkadr/powershell-enterprise-admin
 
-.LICENSEURI https://github.com/mabdulkadr/YourRepo/blob/main/LICENSE
+.LICENSEURI https://github.com/mabdulkadr/powershell-enterprise-admin/blob/main/LICENSE
 
 .TAGS Intune Graph PowerShell
 #>
